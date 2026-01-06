@@ -1,0 +1,33 @@
+---
+import type { Category } from '@lib/types';
+import ContentGrid from './ContentGrid.svelte';
+
+interface Props {
+  category: Category;
+  showViewMore?: boolean;
+  layout?: 'grid' | 'rail';
+}
+
+const { category, showViewMore = false, layout = 'grid' } = Astro.props;
+---
+
+<section id={category.slug} class="section-padding">
+  <div class="container-custom">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+      {category.name}
+    </h2>
+
+    {category.description && layout !== 'rail' && (
+      <p class="text-gray-300 mb-6 max-w-3xl">
+        {category.description}
+      </p>
+    )}
+
+    <ContentGrid
+      videos={category.videos}
+      showViewMore={showViewMore}
+      layout={layout}
+      client:visible
+    />
+  </div>
+</section>

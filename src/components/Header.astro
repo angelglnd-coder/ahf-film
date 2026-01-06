@@ -1,0 +1,40 @@
+---
+// Header component with logo
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-sm">
+  <div class="container-custom">
+    <div class="flex items-center justify-between py-4">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-2 group">
+        <div class="w-12 h-12 bg-ahf-red flex items-center justify-center rounded">
+          <span class="text-white font-bold text-lg">AHF</span>
+        </div>
+        <span class="text-white font-bold text-xl group-hover:text-ahf-red transition-colors">
+          Films
+        </span>
+      </a>
+
+      <!-- Navigation (placeholder for future expansion) -->
+      <nav class="hidden md:block">
+        <ul class="flex gap-6">
+          <li>
+            <a href="#advocacy" class="text-white hover:text-ahf-red transition-colors">
+              Advocacy
+            </a>
+          </li>
+          <li>
+            <a href="#stories" class="text-white hover:text-ahf-red transition-colors">
+              Stories
+            </a>
+          </li>
+          <li>
+            <a href="#contact" class="text-white hover:text-ahf-red transition-colors">
+              Contact
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
