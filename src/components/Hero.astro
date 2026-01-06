@@ -1,0 +1,59 @@
+---
+import { extractYouTubeId, getYouTubeThumbnail } from '@lib/youtube';
+
+interface Props {
+  title?: string;
+  description?: string;
+  videoUrl?: string;
+}
+
+const {
+  title = 'Experience\nthe Advocacy',
+  description = `Whether you're fighting "vaccine hesitancy" in your locality, speaking up on public health issues, or trying to combat "fake news" on important issues, AHF Films is out of the box and a great way to spread the word, and sometimes you've got to have some fun, laugh and maybe joke about the state of affairs. By using creative ways to communicate, we're speaking up on the world's most pressing issues that can change lives—supporting the less fortunate.`,
+  videoUrl = 'https://www.youtube.com/watch?v=klitMJ-OB1k'
+} = Astro.props;
+
+const videoId = extractYouTubeId(videoUrl);
+const thumbnailUrl = videoId ? getYouTubeThumbnail(videoId, 'maxresdefault') : 'https://placehold.co/1920x1080/1a1a1a/8B1538?text=Experience+the+Advocacy';
+---
+
+<section class="relative min-h-screen flex items-center overflow-hidden">
+  <!-- Background Image with Overlay -->
+  <div class="absolute inset-0">
+    <img
+      src={thumbnailUrl}
+      alt="AHF Films - Experience the Advocacy"
+      class="w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-black/60"></div>
+  </div>
+
+  <!-- Play Button Overlay -->
+  {videoId && (
+    <a
+      href={videoUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="absolute inset-0 z-10 flex items-center justify-center group cursor-pointer"
+      aria-label="Watch hero video"
+    >
+      <div class="w-20 h-20 md:w-24 md:h-24 bg-ahf-red rounded-full flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 group-hover:bg-ahf-red-dark">
+        <svg class="w-10 h-10 md:w-12 md:h-12 text-white ml-1" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z" />
+        </svg>
+      </div>
+    </a>
+  )}
+
+  <!-- Content -->
+  <div class="container-custom relative z-20 pt-32 pb-20">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight whitespace-pre-line">
+        {title}
+      </h1>
+      <p class="text-lg md:text-xl text-gray-200 leading-relaxed max-w-2xl">
+        {description}
+      </p>
+    </div>
+  </div>
+</section>

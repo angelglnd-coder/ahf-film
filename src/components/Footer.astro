@@ -1,0 +1,57 @@
+---
+import type { SocialLink } from '@lib/types';
+
+const socialLinks: SocialLink[] = [
+  { platform: 'Instagram', url: '#', icon: 'instagram' },
+  { platform: 'Facebook', url: '#', icon: 'facebook' },
+  { platform: 'Twitter', url: '#', icon: 'twitter' },
+  { platform: 'YouTube', url: '#', icon: 'youtube' },
+  { platform: 'TikTok', url: '#', icon: 'tiktok' },
+];
+---
+
+<footer class="bg-ahf-red text-white">
+  <div class="container-custom py-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <!-- Contact Section -->
+      <div>
+        <h3 class="text-2xl font-bold mb-4">GET IN TOUCH</h3>
+        <button
+          class="bg-white text-ahf-red px-8 py-3 rounded font-bold hover:bg-gray-100 transition-colors"
+        >
+          CONTACT US
+        </button>
+      </div>
+
+      <!-- AHF Info & Social -->
+      <div class="text-center md:text-right">
+        <div class="mb-4">
+          <h4 class="font-bold text-lg mb-2">AIDS Healthcare Foundation</h4>
+          <p class="text-sm opacity-90">6255 Sunset Blvd., 21st Fl.</p>
+          <p class="text-sm opacity-90">Los Angeles, CA 90028</p>
+          <p class="text-sm opacity-90 mt-2">Tel: (323) 860-5200</p>
+        </div>
+
+        <!-- Social Media Icons -->
+        <div class="flex gap-4 justify-center md:justify-end">
+          {
+            socialLinks.map((social) => (
+              <a
+                href={social.url}
+                aria-label={social.platform}
+                class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-colors"
+              >
+                <span class="text-xs font-bold">{social.icon[0].toUpperCase()}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="mt-8 pt-8 border-t border-white/20 text-center text-sm opacity-75">
+      <p>&copy; {new Date().getFullYear()} AIDS Healthcare Foundation. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

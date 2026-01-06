@@ -1,0 +1,24 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Header from '@components/Header.astro';
+import Hero from '@components/Hero.astro';
+import CategorySection from '@components/CategorySection.astro';
+import Footer from '@components/Footer.astro';
+import { getAllCategories } from '@lib/data';
+
+const categories = getAllCategories();
+---
+
+<Layout title="AHF Films - Experience the Advocacy">
+  <Header />
+
+  <main>
+    <Hero />
+
+    {categories.map((category) => (
+      <CategorySection category={category} showViewMore={false} layout="rail" />
+    ))}
+  </main>
+
+  <Footer />
+</Layout>
